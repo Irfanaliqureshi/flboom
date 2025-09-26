@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Fashion Bloom</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/about.css">
+    <link rel="stylesheet" href="css/contact.css">
+    <style>
+        body { background: #f8f8f8; }
+        .auth-container {
+            max-width: 400px;
+            margin: 60px auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 32px 24px;
+        }
+        .auth-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 24px;
+            color: #222;
+        }
+        .auth-form label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+        }
+        .auth-form input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 18px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        .auth-form button {
+            width: 100%;
+            padding: 12px;
+            background: #e91e63;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .auth-form button:hover {
+            background: #c2185b;
+        }
+        .auth-link {
+            text-align: center;
+            margin-top: 16px;
+        }
+        .auth-link a {
+            color: #e91e63;
+            text-decoration: none;
+        }
+        @media (max-width: 500px) {
+            .auth-container { padding: 18px 8px; }
+            .auth-title { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-title">Create Your Account</div>
+        <?php
+        if (isset($_GET['error'])) {
+            echo '<div style="color:#c2185b; text-align:center; margin-bottom:16px;">'.htmlspecialchars($_GET['error']).'</div>';
+        }
+        if (isset($_GET['success'])) {
+            echo '<div style="color:#388e3c; text-align:center; margin-bottom:16px;">'.htmlspecialchars($_GET['success']).'</div>';
+        }
+        ?>
+        <form class="auth-form" action="php/auth.php" method="POST">
+            <label for="first_name">First Name</label>
+            <input type="text" id="first_name" name="first_name" required>
+            <label for="last_name">Last Name</label>
+            <input type="text" id="last_name" name="last_name" required>
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+            <button type="submit" name="action" value="register">Register</button>
+        </form>
+        <div class="auth-link">
+            Already have an account? <a href="login.html">Login</a>
+        </div>
+    </div>
+</body>
+</html>
